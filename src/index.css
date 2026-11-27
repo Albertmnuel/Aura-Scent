@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes amberPulse {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(212, 154, 69, 0.55), 0 0 20px rgba(212, 154, 69, 0.25);
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(212, 154, 69, 0.95), 0 0 32px rgba(212, 154, 69, 0.5);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.albert-glow {
+  animation: amberPulse 3s ease-in-out infinite;
+}
