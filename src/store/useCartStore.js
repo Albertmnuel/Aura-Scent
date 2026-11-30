@@ -9,8 +9,9 @@ export const useCartStore = create((set, get) => ({
 
   addItem: (fragrance, selectedVolume) => {
     const size = selectedVolume?.size || '50ml';
-    const multiplier = selectedVolume?.multiplier || 1;
-    const unitPrice = Math.round(fragrance.price * multiplier);
+    const unitPrice =
+      selectedVolume?.price ??
+      Math.round(fragrance.price * (selectedVolume?.multiplier || 1));
     const key = `${fragrance.id}-${size}`;
 
     set((state) => {

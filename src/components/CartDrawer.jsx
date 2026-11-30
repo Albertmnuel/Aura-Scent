@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { useCartStore } from '../store/useCartStore';
 import { supabase, formatNaira } from '../lib/supabase';
 
-const WHATSAPP_NUMBER = '9031413117'; // Replace with your WhatsApp business number
-const TELEGRAM_USERNAME = 'deraboy9'; // Replace with your Telegram handle
+const WHATSAPP_NUMBER = '2349031413117';
+const TELEGRAM_USERNAME = 'deraboy9';
 
 export default function CartDrawer() {
   const { items, isOpen, closeCart, updateQuantity, removeItem, clearCart, getSubtotal } =
@@ -63,14 +63,25 @@ export default function CartDrawer() {
     }
 
     const encoded = encodeURIComponent(buildOrderMessage());
-    const url =
-      channel === 'Telegram'
-        ? `https://t.me/${TELEGRAM_USERNAME}?text=${encoded}`
-        : `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (channel === 'Telegram') {
+      const url = `https://t.me/${TELEGRAM_USERNAME}?text=${encoded}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else if (isMobile) {
+      // Triggers the native WhatsApp app directly on Android & iOS
+      window.location.href = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encoded}`;
+    } else {
+      // Opens WhatsApp Web / Desktop app on laptops & PCs
+      window.open(
+        `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encoded}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    }
 
     setSubmitting(false);
     setStatusMessage(`Order saved! Opening ${channel} checkout...`);
-    window.open(url, '_blank', 'noopener,noreferrer');
     clearCart();
   };
 
@@ -97,7 +108,7 @@ export default function CartDrawer() {
 
           {items.length === 0 ? (
             <div className="py-16 text-center text-sm opacity-65">
-              Your bag is empty. Explore our 26 signature scents to begin.
+              Your bag is empty. Explore our 33 signature scents to begin.
             </div>
           ) : (
             items.map((item) => (

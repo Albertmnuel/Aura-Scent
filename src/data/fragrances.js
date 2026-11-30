@@ -1,9 +1,3 @@
-export const VOLUME_VARIANTS = [
-  { size: '10ml Decant', multiplier: 0.25 },
-  { size: '50ml', multiplier: 1 },
-  { size: '100ml', multiplier: 1.75 },
-];
-
 export const CATEGORIES = [
   'All',
   'Oud & Woody',
@@ -18,9 +12,12 @@ export const DEFAULT_FRAGRANCES = [
     name: 'Khamrah by Lattafa',
     brand: 'Lattafa Perfumes',
     category: 'Amber & Vanilla',
-    price: 6000,
+    price: 7000,
     stock: 20,
-    volumes: VOLUME_VARIANTS,
+    volumes: [
+      { size: '50ml', price: 7000 },
+      { size: '100ml', price: 45000 },
+    ],
     notes: 'Cinnamon, Nutmeg, Dates, Praline, Tonka Bean & Amberwood',
     description:
       'Rich spiced gourmand extrait blending warm cinnamon and sweet dates over a decadent praline, vanilla, and amberwood base.',
@@ -34,7 +31,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Oud & Woody',
     price: 8000,
     stock: 24,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 8000 }],
     notes: 'Black Pepper, Tobacco, Pineapple, Patchouli, Vanilla & Dry Amber',
     description:
       'Commanding spiced-amber signature pairing dark roasted coffee and black pepper with warm vanilla and rich woods.',
@@ -46,9 +43,12 @@ export const DEFAULT_FRAGRANCES = [
     name: 'Afnan 9PM Eau de Parfum',
     brand: 'Afnan Perfumes',
     category: 'Amber & Vanilla',
-    price: 6000,
+    price: 5000,
     stock: 20,
-    volumes: VOLUME_VARIANTS,
+    volumes: [
+      { size: '30ml', price: 5000 },
+      { size: '50ml', price: 6000 },
+    ],
     notes: 'Crisp Apple, Cinnamon, Wild Lavender, Orange Blossom, Tonka Bean & Vanilla',
     description:
       'Magnetic evening powerhouse opening with spiced apple and bergamot before settling into warm vanilla and amber.',
@@ -60,9 +60,9 @@ export const DEFAULT_FRAGRANCES = [
     name: 'Club de Nuit Intense Man',
     brand: 'Armaf',
     category: 'Citrus & Fresh',
-    price: 8000,
+    price: 9000,
     stock: 22,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 9000 }],
     notes: 'Lemon, Pineapple, Blackcurrant, Smoky Birch, Jasmine & Musk',
     description:
       'Iconic woody-spicy best seller opening with sharp citrus and pineapple before drying down into smoky birch and ambergris.',
@@ -76,7 +76,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Amber & Vanilla',
     price: 9000,
     stock: 15,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 9000 }],
     notes: 'Madagascar Vanilla Orchid, Tonka Bean, Brown Sugar, Amber & Musk',
     description:
       'Deep, intoxicating juice steeped in creamy Madagascar vanilla, warm brown sugar, and velvety amber.',
@@ -90,7 +90,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Floral & Velvet',
     price: 9000,
     stock: 14,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 9000 }],
     notes: 'Sparkling Champagne, White Freesia, Nectarine, Praline & Sandalwood',
     description:
       'Luminous, celebratory floral-woody composition pairing effervescent champagne and nectarine with creamy sandalwood.',
@@ -104,7 +104,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Oud & Woody',
     price: 8000,
     stock: 18,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '100ml', price: 8000 }],
     notes: 'Cardamom, Smoked Incense, Black Leather, Vetiver & Agarwood',
     description:
       'Matte-black architectural flacon housing a brooding, long-lasting blend of dark spices, leather, and smoky woods.',
@@ -118,7 +118,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Citrus & Fresh',
     price: 12500,
     stock: 25,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '100ml', price: 12500 }],
     notes: 'Marine Breeze, Bergamot, Geranium, Cedarwood & White Musk',
     description:
       'Crisp aquatic-aromatic Eau de Parfum engineered for clean daytime freshness in warm weather.',
@@ -132,7 +132,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Citrus & Fresh',
     price: 5000,
     stock: 22,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '100ml', price: 5000 }],
     notes: 'Fresh Bergamot, Mint Leaf, Lavender, Sandalwood & Tonka Bean',
     description:
       'Tailored, effortless French fougère combining crisp green herbs with smooth sandalwood and warm musk.',
@@ -146,7 +146,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Oud & Woody',
     price: 5000,
     stock: 24,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 5000 }],
     notes: 'Ginger, Black Cardamom, Cedar, Patchouli & Dark Amber',
     description:
       'Sleek minimalist 50ml flacon crafted with warm spice and dry woods for sharp everyday wear.',
@@ -158,9 +158,9 @@ export const DEFAULT_FRAGRANCES = [
     name: 'Cocktail Intense',
     brand: 'Fragrance World',
     category: 'Amber & Vanilla',
-    price: 8000,
+    price: 9000,
     stock: 18,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '100ml', price: 9000 }],
     notes: 'Cognac, Cinnamon, Tonka Bean, Oak, Praline & Vanilla',
     description:
       'Warm spiced cognac and toasted oak wrapped in sweet cinnamon and smooth vanilla praline.',
@@ -174,7 +174,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Oud & Woody',
     price: 6000,
     stock: 22,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 6000 }],
     notes: 'Grape Accord, Chocolate Musk, Caramel, Oud & Toffee',
     description:
       'Warm Arabian signature fragrance pairing dark fruity sweetness with smooth oud, caramel, and golden amber.',
@@ -183,12 +183,12 @@ export const DEFAULT_FRAGRANCES = [
   },
   {
     id: 'aura-kayali-vanilla-candy-rock-sugar',
-    name: 'Kayali Vanilla Candy Rock Sugar',
+    name: 'Kayali Vanilla Candy Rock Sugar | 42',
     brand: 'Kayali',
     category: 'Floral & Velvet',
     price: 9000,
     stock: 16,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 9000 }],
     notes: 'Candied Pear, Bubblegum, Rock Sugar, White Caramel & Tonka',
     description:
       'Sweet, playful confection of glazed pear, spun rock sugar, and creamy vanilla.',
@@ -202,7 +202,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Floral & Velvet',
     price: 9000,
     stock: 20,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 9000 }],
     notes: 'Pistachio Gelato, Hazelnut, Sweet Rum, Whipped Cream, Marshmallow & Cotton Candy',
     description:
       'Creamy, nutty gourmand dessert fragrance layered with whipped cream, roasted hazelnut, and fluffy marshmallow.',
@@ -216,7 +216,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Floral & Velvet',
     price: 9000,
     stock: 19,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 9000 }],
     notes: 'Crisp Red Apple, Wild Berries, Jasmine, Vanilla Flower & Sugared Moss',
     description:
       'Vibrant, mouthwatering red apple and berry elixir with a sparkling floral-amber dry down.',
@@ -230,7 +230,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Amber & Vanilla',
     price: 5000,
     stock: 30,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 5000 }],
     notes: 'Milk Chocolate, White Musk, Vanilla, Cinnamon & Sandalwood',
     description:
       'Cozy, crowd-pleasing cult favorite combining rich melted chocolate, warm vanilla, and soft white musk.',
@@ -239,12 +239,12 @@ export const DEFAULT_FRAGRANCES = [
   },
   {
     id: 'aura-suger-fag',
-    name: 'Suger-Fag Natural Perfume',
+    name: 'Suger (Green)',
     brand: 'Compounded Lab Edition',
     category: 'Oud & Woody',
-    price: 8000,
+    price: 9000,
     stock: 15,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 9000 }],
     notes: 'Caramelized Sugar, Green Moss, Cedar, Labdanum & Warm Resin',
     description:
       'Artisanal laboratory-compounded Eau de Parfum balancing sweet spun sugar against earthy forest woods.',
@@ -256,9 +256,9 @@ export const DEFAULT_FRAGRANCES = [
     name: 'Smart Collection No. 332 (Boss Orange)',
     brand: 'Smart Collection',
     category: 'Citrus & Fresh',
-    price: 8000,
+    price: 9000,
     stock: 28,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '100ml', price: 9000 }],
     notes: 'Crisp Apple, Coriander, Frankincense, Sichuan Pepper & Vanilla Wood',
     description:
       'Energetic everyday masculine scent blending fresh orchard apple with warm spices and smooth woody vanilla.',
@@ -267,12 +267,12 @@ export const DEFAULT_FRAGRANCES = [
   },
   {
     id: 'aura-pure-black-100ml',
-    name: 'Pure Black Pour Homme',
+    name: 'Pure Black Pour Homme (100ml)',
     brand: 'Creation Lamis',
     category: 'Oud & Woody',
-    price: 6000,
+    price: 5000,
     stock: 25,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '100ml', price: 5000 }],
     notes: 'Black Pepper, Cedarwood, Leather, Vetiver & Dark Musk',
     description:
       'Bold masculine Eau de Parfum built on crisp black spice, smoky cedar, and smooth leather for commanding evening presence.',
@@ -284,9 +284,9 @@ export const DEFAULT_FRAGRANCES = [
     name: 'Marshmallow Bliss',
     brand: 'Paris Corner',
     category: 'Floral & Velvet',
-    price: 6000,
+    price: 8000,
     stock: 18,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 8000 }],
     notes: 'Fluffy Marshmallow, Whipped Cream, Strawberry Blossom & White Musk',
     description:
       'Playful, velvety sweet gourmand housed in a marbled pink flacon with soft spun sugar and creamy musk.',
@@ -300,7 +300,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Oud & Woody',
     price: 9000,
     stock: 16,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 9000 }],
     notes: 'Bergamot, Saffron, Smoked Agarwood, Patchouli & Amber',
     description:
       'Faceted obsidian flacon housing a refined woody-spicy blend that transitions effortlessly from boardroom to late night.',
@@ -312,9 +312,9 @@ export const DEFAULT_FRAGRANCES = [
     name: 'Caribbean Vanilla',
     brand: 'Aura Scent Selection',
     category: 'Amber & Vanilla',
-    price: 6000,
+    price: 8000,
     stock: 20,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '100ml', price: 8000 }],
     notes: 'Madagascar Vanilla Bean, Coconut Husk, Rum Accord & Sandalwood',
     description:
       'Deep, sensual island vanilla balanced by warm spiced rum and creamy sandalwood.',
@@ -328,7 +328,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Floral & Velvet',
     price: 6000,
     stock: 24,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '100ml', price: 6000 }],
     notes: 'Pink Marshmallow, Vanilla Orchid, Red Berries & Soft Powdery Musk',
     description:
       'Delicate Parisian-inspired floral gourmand wrapping sweet marshmallow around luminous white florals.',
@@ -342,22 +342,24 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Citrus & Fresh',
     price: 6000,
     stock: 19,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '100ml', price: 6000 }],
     notes: 'Frosted Bergamot, White Tea, Neroli, Iris & Clean Cedar',
     description:
       'Crisp, invigorating frosted-glass elixir delivering clean citrus radiance and refined powdery freshness.',
     image: '/products/ashantee-intense-elixir.jpg',
     featured: false,
-    
   },
   {
     id: 'aura-ashantee-far-away',
     name: 'Ashantee Far Away',
     brand: 'Zandas Paris',
     category: 'Floral & Velvet',
-    price: 6000,
+    price: 3000,
     stock: 22,
-    volumes: VOLUME_VARIANTS,
+    volumes: [
+      { size: '30ml', price: 3000 },
+      { size: '100ml', price: 6000 },
+    ],
     notes: 'Ylang-Ylang, Freesia, Peach, Jasmine, Madagascar Vanilla & Sandalwood',
     description:
       'Warm, exotic floral-oriental fragrance blending lush white blossoms with creamy peach, Madagascar vanilla, and golden sandalwood.',
@@ -369,9 +371,9 @@ export const DEFAULT_FRAGRANCES = [
     name: 'Musk Vanille',
     brand: 'Fragrance Ville',
     category: 'Amber & Vanilla',
-    price: 5000,
+    price: 6000,
     stock: 20,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 6000 }],
     notes: 'White Egyptian Musk, Warm Vanilla Pod, Benzoin & Cashmere Wood',
     description:
       'Silky second-skin blend of pure white musk and golden Bourbon vanilla crafted for all-day elegance.',
@@ -385,22 +387,21 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Citrus & Fresh',
     price: 2500,
     stock: 40,
-    volumes: [{ size: '15ml Travel Bottle', multiplier: 1 }],
+    volumes: [{ size: '15ml', price: 2500 }],
     notes: 'Fresh Bergamot, Lavender, Black Spice & Crisp Woods',
     description:
       'Travel-ready 15ml matte-black natural spray built for gym bags, car consoles, and quick daytime touch-ups.',
     image: '/products/pure-black-15ml.jpg',
     featured: false,
-
-   },
-    {
+  },
+  {
     id: 'aura-berrys-weekend-pink',
-    name: 'Berrys Weekend Pink Edition',
+    name: 'Berries Weekend Pink Edition',
     brand: 'Berrys',
     category: 'Floral & Velvet',
-    price: 6500,
+    price: 7000,
     stock: 25,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 7000 }],
     notes: 'Wild Strawberry, Raspberry, Rose Petals, Peony & Soft Musk',
     description:
       'Playful, radiant fruity-floral scent bursting with sweet red berries and delicate pink blossoms over a clean, airy musk base.',
@@ -414,7 +415,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Floral & Velvet',
     price: 7000,
     stock: 20,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '50ml', price: 7000 }],
     notes: 'Mango, Coconut, Passionfruit, Jasmine, Heliotrope & Cashmeran',
     description:
       'Lush tropical-floral pure concentrated perfume oil blending creamy mango and coconut with velvety jasmine and warm vanilla.',
@@ -428,14 +429,55 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Amber & Vanilla',
     price: 8000,
     stock: 22,
-    volumes: VOLUME_VARIANTS,
+    volumes: [{ size: '100ml', price: 8000 }],
     notes: 'Bergamot, Warm Amber, Spiced Woods, Vanilla & White Musk',
     description:
       'Smooth, golden everyday signature pairing crisp citrus top notes with rich warm amber, subtle spice, and lasting woody-musk depth.',
     image: '/products/deal-edp.jpg',
     featured: false,
-
-    
+  },
+  {
+    id: 'aura-24k-pour-homme',
+    name: '24K Pour Homme',
+    brand: '24K Collection',
+    category: 'Oud & Woody',
+    price: 9000,
+    stock: 20,
+    volumes: [{ size: '100ml', price: 9000 }],
+    notes: 'Cardamom, Bergamot, Saffron, Leather, Amber & Dark Woods',
+    description:
+      'Bold, charismatic fragrance balancing warm spices and smooth leather over a rich woody-amber base.',
+    image: '/products/24k-perfume.jpg',
+    featured: false,
+  },
+  {
+    id: 'aura-24k-rouge',
+    name: '24K Rouge',
+    brand: '24K Collection',
+    category: 'Amber & Vanilla',
+    price: 9000,
+    stock: 20,
+    volumes: [{ size: '100ml', price: 9000 }],
+    notes: 'Saffron, Bitter Almond, Cedarwood, Ambergris & Warm Musk',
+    description:
+      'Rich, magnetic Eau de Parfum blending glowing saffron and warm amber with refined woody depth.',
+    image: '/products/24k-rouge.jpg',
+    featured: false,
+  },
+  {
+    id: 'aura-24k-white',
+    name: '24K White',
+    brand: '24K Collection',
+    category: 'Floral & Velvet',
+    price: 9000,
+    stock: 20,
+    volumes: [{ size: '100ml', price: 9000 }],
+    notes: 'White Florals, Bergamot, Jasmine, Vanilla & Soft Musk',
+    description:
+      'Crisp, luminous Eau de Parfum crafted with clean white florals, gentle sweetness, and smooth musk.',
+    image: '/products/24k-white.jpg',
+    featured: false,
   },
 ];
+
 export const INITIAL_FRAGRANCES = DEFAULT_FRAGRANCES;

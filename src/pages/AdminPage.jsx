@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { supabase, formatNaira } from '../lib/supabase';
-import { VOLUME_VARIANTS } from '../data/fragrances';
 
 const EMPTY_FORM = {
   name: '',
   category: 'Oud & Woody',
+  size: '50ml',
   price: '',
   stock: '15',
   notes: '',
@@ -100,12 +100,13 @@ export default function AdminPage({ fragrances, onFragranceAdded, onFragranceDel
     setSaving(true);
     setFeedback('');
 
+    const unitPrice = Number(form.price) || 8000;
     const payload = {
       name: form.name.trim(),
       category: form.category,
-      price: Number(form.price) || 50000,
+      price: unitPrice,
       stock: Number(form.stock) || 15,
-      volumes: VOLUME_VARIANTS,
+      volumes: [{ size: form.size, price: unitPrice }],
       notes: form.notes.trim(),
       description: form.description.trim(),
       image: form.image.trim() || EMPTY_FORM.image,
@@ -259,14 +260,24 @@ export default function AdminPage({ fragrances, onFragranceAdded, onFragranceDel
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             className="w-full rounded-xl border border-[#d49a45]/30 bg-transparent px-3.5 py-2 text-sm outline-none focus:border-[#d49a45]"
           />
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-3 gap-2.5">
+            <select
+              value={form.size}
+              onChange={(e) => setForm({ ...form, size: e.target.value })}
+              className="w-full rounded-xl border border-[#d49a45]/30 bg-[#faf6f0] px-3 py-2 text-sm outline-none focus:border-[#d49a45] dark:bg-[#160e09]"
+            >
+              <option value="15ml">15ml</option>
+              <option value="30ml">30ml</option>
+              <option value="50ml">50ml</option>
+              <option value="100ml">100ml</option>
+            </select>
             <input
               type="number"
               required
-              placeholder="50ml Price (₦)"
+              placeholder="Price (₦)"
               value={form.price}
               onChange={(e) => setForm({ ...form, price: e.target.value })}
-              className="w-full rounded-xl border border-[#d49a45]/30 bg-transparent px-3.5 py-2 text-sm outline-none focus:border-[#d49a45]"
+              className="w-full rounded-xl border border-[#d49a45]/30 bg-transparent px-3 py-2 text-sm outline-none focus:border-[#d49a45]"
             />
             <input
               type="number"
@@ -274,7 +285,7 @@ export default function AdminPage({ fragrances, onFragranceAdded, onFragranceDel
               placeholder="Stock"
               value={form.stock}
               onChange={(e) => setForm({ ...form, stock: e.target.value })}
-              className="w-full rounded-xl border border-[#d49a45]/30 bg-transparent px-3.5 py-2 text-sm outline-none focus:border-[#d49a45]"
+              className="w-full rounded-xl border border-[#d49a45]/30 bg-transparent px-3 py-2 text-sm outline-none focus:border-[#d49a45]"
             />
           </div>
           <select
@@ -323,26 +334,31 @@ export default function AdminPage({ fragrances, onFragranceAdded, onFragranceDel
               Catalog ({fragrances.length} Fragrances)
             </h2>
             <div className="max-h-96 divide-y divide-[#d49a45]/15 overflow-y-auto pr-2">
-              {fragrances.map((item) => (
-                <div key={item.id} className="flex items-center justify-between py-3">
-                  <div className="flex items-center gap-3">
-                    <img src={item.image} alt={item.name} className="h-12 w-12 rounded-lg object-cover" />
-                    <div>
-                      <p className="font-serif text-base font-semibold">{item.name}</p>
-                      <p className="text-xs opacity-65">
-                        {item.category} · {formatNaira(item.price)} (50ml)
-                      </p>
+              {fragrances.map((item) => {
+                const sizeSummary = item.volumes?.length
+                  ? item.volumes.map((v) => v.size).join(' / ')
+                  : 'Standard';
+                return (
+                  <div key={item.id} className="flex items-center justify-between py-3">
+                    <div className="flex items-center gap-3">
+                      <img src={item.image} alt={item.name} className="h-12 w-12 rounded-lg object-cover" />
+                      <div>
+                        <p className="font-serif text-base font-semibold">{item.name}</p>
+                        <p className="text-xs opacity-65">
+                          {item.category} · {formatNaira(item.price)} ({sizeSummary})
+                        </p>
+                      </div>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(item)}
+                      className="rounded-lg border border-red-400/40 px-3 py-1 text-xs text-red-500 hover:bg-red-500/10"
+                    >
+                      Delete
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(item)}
-                    className="rounded-lg border border-red-400/40 px-3 py-1 text-xs text-red-500 hover:bg-red-500/10"
-                  >
-                    Delete
-                  </button>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
