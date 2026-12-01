@@ -244,7 +244,7 @@ export const DEFAULT_FRAGRANCES = [
     category: 'Oud & Woody',
     price: 9000,
     stock: 15,
-    volumes: [{ size: '50ml', price: 9000 }],
+    volumes: [{ size: '100ml', price: 9000 }],
     notes: 'Caramelized Sugar, Green Moss, Cedar, Labdanum & Warm Resin',
     description:
       'Artisanal laboratory-compounded Eau de Parfum balancing sweet spun sugar against earthy forest woods.',
@@ -410,7 +410,7 @@ export const DEFAULT_FRAGRANCES = [
   },
   {
     id: 'aura-yara-tous-lattafa',
-    name: 'Yara Tous Perfume Oil',
+    name: 'Yara Tous Perfume',
     brand: 'Lattafa',
     category: 'Floral & Velvet',
     price: 7000,
